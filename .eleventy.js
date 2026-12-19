@@ -339,6 +339,10 @@ module.exports = function(eleventyConfig) {
     return date && date.toISOString();
   });
 
+  eleventyConfig.addFilter("head", function(arr, n) {
+    return Array.isArray(arr) ? arr.slice(0, n) : arr;
+  });
+
   eleventyConfig.addFilter("link", function(str) {
     return (
       str &&
@@ -730,8 +734,6 @@ module.exports = function(eleventyConfig) {
       singleTags: ["link"],
     },
   });
-  
-  eleventyConfig.addPassthroughCopy("src/site/robots.txt");
 
   userEleventySetup(eleventyConfig);
 
